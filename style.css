@@ -1,0 +1,19 @@
+:root{--mist:#e6eef0;--ink:#0f2b33;--teal:#005f69;--sun:#ffb52e;--paper:#fff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--mist);color:var(--ink);font:1.05rem/1.6 system-ui,sans-serif}
+header,main,footer{max-width:46rem;margin:auto;padding:1rem}
+header,h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+h1{font-size:clamp(2.2rem,8vw,4rem);line-height:1;font-weight:800;margin:.5em 0 .3em;color:var(--teal)}
+.tool{background:var(--paper);border-top:6px solid var(--teal);padding:1.25rem}
+.pick{display:block;font-weight:700}.pick input{display:block;margin:.4rem 0 1rem;max-width:100%}
+fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:1rem}
+button,#save{font:inherit;font-weight:700;border:0;padding:.7rem 1.1rem;margin:.3rem .3rem 0 0;background:var(--teal);color:#fff;cursor:pointer;display:inline-block}
+#save{background:var(--sun);color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#compare{position:relative;margin:.5rem 0}#compare canvas{width:100%;display:block}
+#before{position:absolute;inset:0;height:100%;clip-path:inset(0 50% 0 0)}
+#wipe{width:100%;accent-color:var(--teal)}progress{width:100%;accent-color:var(--teal)}
+video{width:100%;max-height:60vh}
+.ad{border:2px dashed var(--teal);text-align:center;padding:2rem;margin:2rem 0}
+details{border-bottom:1px solid var(--teal);padding:.6rem 0}summary{cursor:pointer;font-weight:700}
+footer{font-size:.9rem}

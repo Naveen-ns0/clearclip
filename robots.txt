@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://naveen-ns0.github.io/clearclip/sitemap.xml

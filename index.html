@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free AI Video Upscaler: Clear Blurry WhatsApp Videos</title>
+<meta name="description" content="Upscale and clean blurry WhatsApp or old phone videos up to 4x with AI. Your video never leaves your device. Free, no login.">
+<link rel="canonical" href="https://naveen-ns0.github.io/clearclip/">
+<meta property="og:type" content="website"><meta property="og:title" content="Free AI Video Upscaler: Clear Blurry WhatsApp Videos"><meta property="og:description" content="Upscale and clean blurry WhatsApp or old phone videos up to 4x with AI. Your video never leaves your device. Free, no login."><meta property="og:url" content="https://naveen-ns0.github.io/clearclip/">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Free AI Video Upscaler: Clear Blurry WhatsApp Videos"><meta name="twitter:description" content="Upscale and clean blurry WhatsApp or old phone videos up to 4x with AI. Your video never leaves your device. Free, no login.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "ClearClip", "url": "https://naveen-ns0.github.io/clearclip/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my video uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your video is processed by your own device and never leaves it. The page, the AI model and ads are downloaded from the internet, and ad providers may collect data about your visit."}}, {"@type": "Question", "name": "Can AI recover a blurred face or number plate?", "acceptedAnswer": {"@type": "Answer", "text": "No. The AI estimates new detail, so it may look sharp but be wrong. Never use the result as proof of identity or as evidence."}}, {"@type": "Question", "name": "Why is it so slow?", "acceptedAnswer": {"@type": "Answer", "text": "AI redraws every frame using your graphics chip. Try the one-frame preview first to see the estimated time."}}, {"@type": "Question", "name": "Which devices work?", "acceptedAnswer": {"@type": "Answer", "text": "You need a browser with WebGPU and WebCodecs. A recent Chrome or Edge on a laptop or desktop is the best choice."}}, {"@type": "Question", "name": "What are the limits?", "acceptedAnswer": {"@type": "Answer", "text": "Videos up to 60 seconds and 100 MB, with output up to 4K. Keep this tab open while it works."}}]}]</script>
+</head>
+<body>
+<header><b>ClearClip</b></header>
+<main>
+<h1>Free AI video upscaler for blurry WhatsApp videos</h1>
+<p class="lead">Your video never leaves your device. AI adds pixels and cleans each frame right here in your browser.</p>
+<section class="tool">
+<label class="pick">Choose a video<input id="file" type="file" accept="video/*"></label>
+<fieldset><legend>Scale</legend>
+<label><input type="radio" name="s" value="1">1x clean only</label>
+<label><input type="radio" name="s" value="2" checked>2x</label>
+<label><input type="radio" name="s" value="3">3x</label>
+<label><input type="radio" name="s" value="4">4x</label></fieldset>
+<p id="status" role="status">Choose a video up to 60 seconds.</p>
+<div id="compare" hidden><canvas id="after"></canvas><canvas id="before"></canvas><input id="wipe" type="range" value="50" aria-label="Compare original (left) and AI result (right)"></div>
+<button id="preview" disabled>Preview one frame</button>
+<button id="run" disabled>Upscale video</button>
+<button id="cancel" hidden>Cancel</button>
+<progress id="bar" max="1" value="0" hidden></progress>
+<a id="save" hidden>Download video</a>
+</section>
+<div class="ad">ad space</div>
+<h2>How to use</h2>
+<ol><li>Choose a video and a scale.</li><li>Preview one frame. Pause on the moment you want to check, then drag the line to compare.</li><li>Upscale the video and download the MP4.</li></ol>
+<h2>Questions</h2>
+<details><summary>Is my video uploaded anywhere?</summary><p>No. Your video is processed by your own device and never leaves it. The page, the AI model and ads are downloaded from the internet, and ad providers may collect data about your visit.</p></details><details><summary>Can AI recover a blurred face or number plate?</summary><p>No. The AI estimates new detail, so it may look sharp but be wrong. Never use the result as proof of identity or as evidence.</p></details><details><summary>Why is it so slow?</summary><p>AI redraws every frame using your graphics chip. Try the one-frame preview first to see the estimated time.</p></details><details><summary>Which devices work?</summary><p>You need a browser with WebGPU and WebCodecs. A recent Chrome or Edge on a laptop or desktop is the best choice.</p></details><details><summary>What are the limits?</summary><p>Videos up to 60 seconds and 100 MB, with output up to 4K. Keep this tab open while it works.</p></details>
+<div class="ad">ad space</div>
+<video id="video" muted playsinline controls hidden></video>
+</main>
+<footer>AI model: Real-ESRGAN (BSD-3-Clause). ClearClip is independent and not affiliated with WhatsApp.</footer>
+<script type="module" src="script.js"></script>
+</body>
+</html>
