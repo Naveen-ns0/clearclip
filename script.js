@@ -5,7 +5,7 @@ const video = $('video'), after = $('after'), before = $('before');
 const canvas = () => document.createElement('canvas');
 const src = canvas(), tile = canvas();
 tile.width = tile.height = TILE * 4;
-let file, session, ort, mb, conversion, busy = false;
+let file, session, ort, mb, conversion, busy = false, cpu = false;
 
 const say = text => $('status').textContent = text;
 const scale = () => +document.querySelector('[name=s]:checked').value;
@@ -27,17 +27,17 @@ function refresh() {
     if (ok) ok.checked = true;
   }
   const ready = file && !busy && !document.querySelector('[name=s]:checked').disabled;
-  $('preview').disabled = $('run').disabled = !ready;
+  $('preview').disabled = !ready;
+  $('run').disabled = !ready || cpu;
   $('file').disabled = busy;
 }
 
 async function load() {
   if (session) return;
-  if (!navigator.gpu || !window.VideoEncoder) throw new Error('This browser cannot run the upscaler. Use a recent Chrome or Edge on a computer.');
   say('Loading the AI model…');
   ort = await import(ORT + 'ort.webgpu.min.mjs');
   ort.env.wasm.wasmPaths = ORT;
-  session = await ort.InferenceSession.create('model.onnx', { executionProviders: ['webgpu'] });
+  session = await ort.InferenceSession.create('model.onnx', { executionProviders: [cpu ? 'wasm' : 'webgpu'] });
 }
 
 // Upscale the frame in `src` into `out`, one tile at a time.
@@ -52,6 +52,10 @@ async function enhance(out) {
       const sx = Math.min(W - 1, Math.max(0, x + i - PAD));
       const sy = Math.min(H - 1, Math.max(0, y + j - PAD));
       for (let c = 0; c < 3; c++) input[c * area + j * TILE + i] = px[(sy * W + sx) * 4 + c] / 255;
+    }
+    if (cpu) {
+      say(`Enhancing on the processor: part ${Math.floor(y / CORE) * Math.ceil(W / CORE) + x / CORE + 1} of ${Math.ceil(W / CORE) * Math.ceil(H / CORE)}…`);
+      await new Promise(r => setTimeout(r));
     }
     const result = await session.run({ [session.inputNames[0]]: new ort.Tensor('float32', input, [1, 3, TILE, TILE]) });
     const data = result[session.outputNames[0]].data;
@@ -105,7 +109,7 @@ $('preview').onclick = () => task(async () => {
   [before.width, before.height] = size();
   before.getContext('2d').drawImage(src, 0, 0, before.width, before.height);
   $('compare').hidden = false;
-  say(`Original on the left, AI on the right. At 30 frames a second, the whole video needs about ${Math.ceil(secs * video.duration * 30 / 60)} minutes.`);
+  say(cpu ? 'Original on the left, AI on the right. Full video upscaling is not available on this device.' : `Original on the left, AI on the right. At 30 frames a second, the whole video needs about ${Math.ceil(secs * video.duration * 30 / 60)} minutes.`);
 });
 
 $('run').onclick = () => task(async () => {
@@ -133,5 +137,17 @@ $('run').onclick = () => task(async () => {
   link.download = 'clearclip.mp4'; link.hidden = false;
   say('Done. Your video is ready.');
 });
+
+// Some browsers expose WebGPU but give no graphics adapter, so ask for one.
+async function detect() {
+  const adapter = await navigator.gpu?.requestAdapter().catch(() => null);
+  cpu = !adapter;
+  if (cpu || !window.VideoEncoder) {
+    cpu = true;
+    $('notice').hidden = false;
+  }
+  refresh();
+}
+detect();
 
 $('cancel').onclick = () => conversion?.cancel();
